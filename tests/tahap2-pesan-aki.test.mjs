@@ -296,6 +296,7 @@ test("Task 3: BatterySearch renders decluttered olshop catalog without WA button
   assert.match(html, /class="catalog-toolbar-row"/);
 
   assert.equal((html.match(/class="battery-card /g) ?? []).length, 36);
+  assert.match(html, /<h1[^>]*id="search-title"[^>]*>Katalog Aki<\/h1>/);
   assert.match(html, /class="floating-cart-btn"/);
 
   const source = fs.readFileSync(batterySearchPath, "utf8");

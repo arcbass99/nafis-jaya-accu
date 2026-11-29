@@ -157,3 +157,11 @@ test("Modern Dark Revision: InteractiveWizard uses overflow-x clip, balanced hea
   assert.match(css, /\.wz-submit-btn\s*\{[^}]*min-block-size:\s*2\.75rem;/s);
   assert.doesNotMatch(css, /\.wz-submit-btn\s*\{[^}]*\bheight:/s);
 });
+
+test("Tahap 3 Task 1: InteractiveWizard reads ?tab= query safely on client mount for pesan, setrum, and perlengkapan", () => {
+  const source = fs.readFileSync(wizardTsxPath, "utf8");
+  assert.match(source, /new URLSearchParams\(window\.location\.search\)\.get\("tab"\)/);
+  assert.match(source, /"setrum"/);
+  assert.match(source, /"perlengkapan"/);
+  assert.match(source, /setMainCategory\(/);
+});

@@ -143,7 +143,7 @@ export default function OrderSummary({
         <div className="summary-heading">
           <div>
             <p className="section-kicker">Cek stok via WA</p>
-            <h3 id="order-summary-title">Ringkasan WhatsApp</h3>
+            <h2 id="order-summary-title">Ringkasan WhatsApp</h2>
           </div>
           <div className="summary-heading-actions">
             <span className="summary-count" aria-label={`${selectedItems.length} aki dipilih`}>

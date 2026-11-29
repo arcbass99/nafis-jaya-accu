@@ -76,6 +76,10 @@ export default function InteractiveWizard() {
 
   useEffect(() => {
     const timer = setTimeout(() => {
+      const tabParam = new URLSearchParams(window.location.search).get("tab");
+      if (tabParam === "pesan" || tabParam === "setrum" || tabParam === "perlengkapan") {
+        setMainCategory(tabParam);
+      }
       setGreeting(GREETINGS[Math.floor(Math.random() * GREETINGS.length)]);
       setIsLoaded(true);
     }, 0);

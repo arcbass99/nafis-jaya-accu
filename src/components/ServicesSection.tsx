@@ -1,7 +1,17 @@
 import Link from "next/link";
-import { BatteryCharging, Clock3, MapPin, RefreshCcw, SearchCheck, Wrench, Zap } from "lucide-react";
+import {
+  BatteryCharging,
+  ChevronRight,
+  Clock3,
+  MapPin,
+  RefreshCcw,
+  SearchCheck,
+  Wrench,
+  Zap,
+} from "lucide-react";
 import { services } from "@/data/services";
 import { SERVICE_AREA, STORE_HOURS } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 
 const iconMap = {
   battery: BatteryCharging,
@@ -10,74 +20,71 @@ const iconMap = {
   wrench: Wrench,
 } as const;
 
-const serviceSummaryItems = [
-  { title: "Buka Setiap Hari", detail: STORE_HOURS, icon: Clock3 },
-  { title: "Area Utama", detail: SERVICE_AREA, icon: MapPin },
-  { title: "Cek & Pasang", detail: "Tersedia di toko", icon: SearchCheck },
+const serviceFacts = [
+  { label: `Buka ${STORE_HOURS}`, icon: Clock3 },
+  { label: SERVICE_AREA, icon: MapPin },
+  { label: "Cek & pasang di toko", icon: SearchCheck },
 ] as const;
 
 export default function ServicesSection() {
   return (
     <section id="layanan" className="section services-section" aria-labelledby="services-title">
-      <div className="section-heading phi-heading">
-        <div>
-          <p className="section-kicker">
-            <Wrench size={16} aria-hidden="true" />
-            Layanan toko
-          </p>
-          <h2 id="services-title">Layanan Aki Nafis Jaya Accu</h2>
-        </div>
+      <div className="section-heading">
+        <p className="section-kicker">
+          <Wrench size={14} aria-hidden="true" />
+          Layanan toko
+        </p>
+        <h1 id="services-title">Layanan Aki Nafis Jaya Accu</h1>
         <p>
           Jual aki mobil dan motor, cek dan pasang di toko, setrum/cas aki, tukar tambah, serta perlengkapan aki.
         </p>
       </div>
 
-      <div className="service-overview glass-panel" aria-label="Ringkasan operasional layanan">
-        <div className="service-overview-copy">
-          <span>Info operasional</span>
-          <strong>Datang ke toko untuk cek/pasang, atau chat admin dulu untuk memastikan stok dan opsi layanan.</strong>
-          <p>
-            Untuk antar atau pemasangan di lokasi, konfirmasi via WhatsApp sesuai jarak, stok, dan kondisi lokasi.
-          </p>
-        </div>
-
-        <div className="service-overview-grid">
-          {serviceSummaryItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <article className="service-overview-card" key={item.title}>
-                <Icon size={18} aria-hidden="true" />
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.detail}</p>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </div>
+      <ul className="service-facts" role="list" aria-label="Ringkasan operasional layanan">
+        {serviceFacts.map((item) => {
+          const Icon = item.icon;
+          return (
+            <li key={item.label}>
+              <Icon size={15} aria-hidden="true" />
+              <span>{item.label}</span>
+            </li>
+          );
+        })}
+      </ul>
 
       <div className="services-grid">
         {services.map((service) => {
           const Icon = iconMap[service.icon];
           return (
-            <article className="service-card glass-card" key={service.title}>
-              <div className="service-icon" aria-hidden="true">
-                <Icon size={24} />
+            <article className={cn("service-card", service.accent)} key={service.title}>
+              <div className="service-card-top">
+                <span className="service-icon" aria-hidden="true">
+                  <Icon size={18} />
+                </span>
+                <span className="service-badge">{service.badge}</span>
               </div>
-              <h3>{service.title}</h3>
+
+              <h2>{service.title}</h2>
               <p>{service.description}</p>
+
+              <div className="service-card-footer">
+                <Link className="service-cta" href={service.ctaHref}>
+                  <span>{service.ctaLabel}</span>
+                  <ChevronRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
             </article>
           );
         })}
       </div>
 
-      <div className="service-note glass-panel">
+      <div className="service-note">
         <p>
-          Stok, merek, harga, dan opsi tukar tambah dikonfirmasi agar sesuai dengan kondisi kendaraan dan ketersediaan terbaru.
+          Untuk layanan antar atau pasang di lokasi, konfirmasi stok, jarak, dan estimasi langsung ke admin.
         </p>
-        <Link className="text-link" href="/home/pesan-aki">
-          Cari tipe aki dulu
+        <Link className="text-link" href="/home/lokasi">
+          Lihat lokasi toko
+          <ChevronRight size={14} aria-hidden="true" />
         </Link>
       </div>
     </section>

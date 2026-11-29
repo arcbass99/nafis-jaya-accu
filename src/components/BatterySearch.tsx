@@ -178,7 +178,7 @@ export default function BatterySearch() {
   return (
     <section id="cari-aki" className="section search-section" aria-labelledby="search-title">
       <div className="catalog-head">
-        <h2 id="search-title">Katalog Aki</h2>
+        <h1 id="search-title">Katalog Aki</h1>
         <span className="catalog-head-count">{batteries.length} tipe</span>
       </div>
 
@@ -316,7 +316,7 @@ export default function BatterySearch() {
           <Battery size={26} aria-hidden="true" />
           {trimmedQuery ? (
             <>
-              <h3>Tidak ada hasil untuk &ldquo;{trimmedQuery}&rdquo;</h3>
+              <h2>Tidak ada hasil untuk &ldquo;{trimmedQuery}&rdquo;</h2>
               <p>Coba nama mobil/motor lain, hapus filter aktif, atau langsung konsultasi ke admin.</p>
               <div className="empty-state-actions">
                 <button type="button" className="catalog-reset" onClick={resetCatalog}>
@@ -333,7 +333,7 @@ export default function BatterySearch() {
             </>
           ) : (
             <>
-              <h3>Tidak ada aki yang cocok dengan kombinasi filter ini</h3>
+              <h2>Tidak ada aki yang cocok dengan kombinasi filter ini</h2>
               <p>Ubah kombinasi tipe/segmen di atas atau langsung konsultasi kecocokan aki via WhatsApp.</p>
               <div className="empty-state-actions">
                 <button type="button" className="catalog-reset" onClick={resetCatalog}>
@@ -375,7 +375,7 @@ export default function BatterySearch() {
 
                 <div className="battery-card-head">
                   <div>
-                    <h3>{item.code}</h3>
+                    <h2>{item.code}</h2>
                     <p>{item.capacity}</p>
                   </div>
                   <span className={cn("battery-tech-tag", techClass)}>{item.typeLabel}</span>

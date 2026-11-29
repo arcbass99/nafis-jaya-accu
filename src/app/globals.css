@@ -199,20 +199,23 @@ h1, h2, h3, h4, p {
   color: var(--brand);
 }
 
+.section-heading h1,
 .section-heading h2 {
-  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.6rem);
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.25;
   color: var(--text);
-  margin-bottom: 4px;
+  text-wrap: balance;
+  margin-bottom: 6px;
 }
 
 .section-heading p {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--text-secondary);
-  max-width: 36rem;
-  line-height: 1.5;
+  max-width: 38rem;
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 
 /* Glass & Card Panels */
@@ -279,8 +282,9 @@ h1, h2, h3, h4, p {
 
 .text-link {
   color: var(--brand);
-  font-weight: 600;
-  font-size: 0.75rem;
+  font-weight: 650;
+  font-size: 0.8125rem;
+  min-block-size: 2.25rem;
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
@@ -790,7 +794,7 @@ h1, h2, h3, h4, p {
   margin-bottom: var(--space-3);
 }
 
-.catalog-head h2 {
+.catalog-head h1 {
   font-size: clamp(1.15rem, 1rem + 0.7vw, 1.45rem);
   font-weight: 800;
   letter-spacing: -0.025em;
@@ -1176,7 +1180,7 @@ h1, h2, h3, h4, p {
   overflow-wrap: anywhere;
 }
 
-.battery-card-head h3 {
+.battery-card-head h2 {
   font-size: 1rem;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -1272,7 +1276,7 @@ h1, h2, h3, h4, p {
   gap: var(--space-2);
 }
 
-.empty-state h3 {
+.empty-state h2 {
   font-size: 0.9375rem;
   font-weight: 700;
   color: var(--text);
@@ -1417,7 +1421,7 @@ h1, h2, h3, h4, p {
   margin-bottom: var(--space-2);
 }
 
-.summary-heading h3 {
+.summary-heading h2 {
   font-size: 0.875rem;
   font-weight: 800;
   letter-spacing: -0.015em;
@@ -1626,140 +1630,243 @@ h1, h2, h3, h4, p {
 }
 
 /* ==========================================================================
-   SERVICES SECTION (/home/layanan — 2 Columns on Mobile, 4 on Desktop)
+   SERVICES SECTION (/home/layanan — Clean Dark Action Cards & Mobile-First)
    ========================================================================== */
 
-.service-overview {
-  padding: var(--space-3);
-  margin-bottom: var(--space-4);
-  display: grid;
-  gap: var(--space-3);
+.service-facts {
+  list-style: none;
+  padding: 0 0 var(--space-3);
+  margin: 0 0 var(--space-4);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
 }
 
-.service-overview-copy span {
-  font-size: 0.625rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--brand);
-  display: block;
-  margin-bottom: 2px;
-}
-
-.service-overview-copy strong {
-  font-size: 0.875rem;
-  color: var(--text);
-  display: block;
-  margin-bottom: 2px;
-}
-
-.service-overview-copy p {
-  font-size: 0.75rem;
+.service-facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
   color: var(--text-secondary);
 }
 
-.service-overview-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-2);
-}
-
-.service-overview-card {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 0.35rem 0.5rem;
-  border-radius: var(--radius-xs);
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-}
-
-.service-overview-card svg {
+.service-facts svg {
   color: var(--brand);
   flex-shrink: 0;
 }
 
-.service-overview-card h3 {
-  font-size: 0.6875rem;
-  font-weight: 700;
-  color: var(--text);
-}
-
-.service-overview-card p {
-  font-size: 0.625rem;
-  color: var(--muted);
-}
-
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
-  gap: var(--space-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
   margin-bottom: var(--space-4);
 }
 
 .service-card {
-  padding: var(--space-3) var(--space-4);
-  display: flex;
-  flex-direction: column;
+  grid-row: span 4;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: subgrid;
+  row-gap: 0.55rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--brand);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  min-width: 0;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.service-icon {
-  width: 2rem;
-  height: 2rem;
-  border-radius: var(--radius-sm);
-  background: var(--brand-soft);
-  color: var(--brand);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: var(--space-2);
+.service-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
 }
 
-.service-card h3 {
-  font-size: 0.875rem;
-  font-weight: 750;
-  color: var(--text);
-  margin-bottom: 3px;
+.service-card.is-cyan {
+  border-top-color: var(--brand);
 }
 
-.service-card p {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  line-height: 1.45;
+.service-card.is-amber {
+  border-top-color: var(--amber);
 }
 
-.service-note {
-  padding: var(--space-2) var(--space-3);
+.service-card.is-green {
+  border-top-color: var(--whatsapp);
+}
+
+.service-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
 }
 
-.service-note p {
-  font-size: 0.75rem;
+.service-icon {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: var(--radius-sm);
+  background: var(--brand-soft);
+  color: var(--brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.service-card.is-amber .service-icon {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.service-card.is-green .service-icon {
+  background: var(--whatsapp-soft);
+  color: var(--whatsapp-dark);
+}
+
+.service-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-subtle);
   color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.service-card h2 {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.service-card p {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.service-card-footer {
+  display: flex;
+  align-items: flex-end;
+  padding-top: 0.25rem;
+}
+
+.service-cta {
+  width: 100%;
+  min-block-size: 2.35rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.service-cta:hover {
+  background: var(--surface-active);
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.service-note {
+  padding: var(--space-3) 0 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.service-note p {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  max-width: 34rem;
 }
 
 /* ==========================================================================
-   LOCATION SECTION (/home/lokasi)
+   LOCATION SECTION (/home/lokasi — Dark Leaflet Map & Store Info)
    ========================================================================== */
 
 .location-grid {
-  grid-template-columns: 1.25fr 0.85fr;
+  grid-template-columns: 1.2fr 0.8fr;
   align-items: start;
 }
 
 .map-shell {
-  height: 16rem;
+  block-size: clamp(14rem, 32vw, 21rem);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
   overflow: hidden;
   position: relative;
+  isolation: isolate;
 }
 
+.map-shell .leaflet-container,
 .map-shell .leaflet-map {
   width: 100%;
   height: 100%;
-  border-radius: calc(var(--radius-lg) - 1px);
+  background: var(--bg-subtle);
+}
+
+.map-shell .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(88%) saturate(85%);
+}
+
+.map-shell .leaflet-control-zoom {
+  margin: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.map-shell .leaflet-control-zoom a {
+  width: 2rem;
+  height: 2rem;
+  line-height: 2rem;
+  background: rgba(18, 26, 41, 0.94);
+  color: var(--text);
+  border-bottom-color: var(--border);
+}
+
+.map-shell .leaflet-control-zoom a:hover {
+  background: var(--surface-hover);
+  color: var(--brand);
+}
+
+.map-shell .leaflet-control-attribution {
+  font-size: 0.625rem;
+  padding: 2px 6px;
+  background: rgba(8, 12, 20, 0.78);
+  color: var(--muted);
+}
+
+.map-shell .leaflet-control-attribution a {
+  color: var(--text-secondary);
+}
+
+.map-shell .leaflet-popup-content-wrapper,
+.map-shell .leaflet-popup-tip {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
 }
 
 .map-loading {
@@ -1769,66 +1876,120 @@ h1, h2, h3, h4, p {
   align-items: center;
   justify-content: center;
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 
 .location-card {
-  padding: var(--space-4);
+  padding: 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
   display: flex;
   flex-direction: column;
+  gap: 0.75rem;
 }
 
-.location-card-icon {
-  width: 2rem;
-  height: 2rem;
-  border-radius: var(--radius-sm);
-  background: var(--brand-soft);
-  color: var(--brand);
-  display: flex;
+.location-status {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  margin-bottom: var(--space-2);
+  gap: 6px;
+  align-self: flex-start;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-secondary);
 }
 
-.location-card h3 {
-  font-size: 1rem;
+.location-card h2 {
+  font-size: 1.1rem;
   font-weight: 800;
   color: var(--text);
-  margin-bottom: 2px;
+  line-height: 1.25;
 }
 
 .location-card > p {
-  font-size: 0.75rem;
+  font-size: 0.84rem;
   color: var(--text-secondary);
   line-height: 1.5;
-  margin-bottom: var(--space-3);
+  text-wrap: pretty;
 }
 
 .location-info {
   list-style: none;
   padding: 0;
-  margin: 0 0 var(--space-3) 0;
+  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: 0.5rem;
 }
 
 .location-info li {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  font-size: 0.75rem;
+  gap: 0.55rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--text);
 }
 
 .location-info svg {
   color: var(--brand);
+  flex-shrink: 0;
+}
+
+.location-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.15rem;
 }
 
 .location-actions .btn {
   width: 100%;
-  height: 2.375rem;
+  min-block-size: 2.65rem;
+  font-size: 0.875rem;
+}
+
+.location-copy-btn {
+  width: 100%;
+  min-block-size: 2.5rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.location-copy-btn:hover {
+  background: var(--surface-active);
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.location-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-block-size: 2.25rem;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: var(--brand);
+}
+
+.location-secondary-link:hover {
+  text-decoration: underline;
 }
 
 /* Custom Marker */
@@ -2261,8 +2422,8 @@ h1, h2, h3, h4, p {
   }
 
   .hero-lead {
-    font-size: 0.75rem;
-    line-height: 1.45;
+    font-size: 0.875rem;
+    line-height: 1.5;
     margin-bottom: var(--space-3);
   }
 
@@ -2321,7 +2482,6 @@ h1, h2, h3, h4, p {
   }
 
   .hero-lead {
-    font-size: 0.8125rem;
     margin-bottom: var(--space-3);
   }
 
@@ -2377,7 +2537,7 @@ h1, h2, h3, h4, p {
     row-gap: 0.45rem;
   }
 
-  .battery-card-head h3 {
+  .battery-card-head h2 {
     font-size: 0.9375rem;
   }
 
@@ -2418,28 +2578,24 @@ h1, h2, h3, h4, p {
     color: var(--text-secondary);
   }
 
-  /* 2-Column Services Grid on Mobile */
-  .services-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-  }
-
-  .service-card {
-    padding: 0.75rem 0.625rem;
-  }
-
-  .service-overview-grid {
-    grid-template-columns: 1fr;
-    gap: 4px;
-  }
-
   .service-note {
     flex-direction: column;
     align-items: flex-start;
   }
 
   .map-shell {
-    height: 13rem;
+    min-block-size: 14rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .service-card {
+    padding: 0.9rem;
   }
 }
 
@@ -2448,8 +2604,14 @@ h1, h2, h3, h4, p {
     scale: none;
   }
 
+  .service-card:hover,
+  .battery-card:hover {
+    transform: none;
+  }
+
   .status-live-dot,
-  .floating-cart-btn.has-items {
+  .floating-cart-btn.has-items,
+  .marker-pulse {
     animation: none;
   }
 
@@ -2463,9 +2625,12 @@ h1, h2, h3, h4, p {
   .site-sidebar .sidebar-interactive-mode,
   .site-sidebar .sidebar-whatsapp,
   .mobile-bottom-nav a,
+  .highlight-card,
   .highlight-arrow,
   .faq-content-wrapper,
   .faq-chevron,
+  .service-card,
+  .battery-card,
   .floating-cart-btn,
   .summary-backdrop,
   .order-summary,
